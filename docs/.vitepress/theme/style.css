@@ -1,0 +1,97 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#202c41;--blue:#4296ff;--side:250px;scroll-padding-top:96px}
+body{margin:0;background:#070b13;color:#f4f8ff;font:15px/1.7 "Segoe UI","Yu Gothic UI","Meiryo",sans-serif}
+a{color:#68afff;text-decoration:none}
+button,input{font:inherit;background:none;border:none;cursor:pointer;color:inherit;padding:0}
+button,header,.logo,nav a,aside strong,.card,.update,.query,dialog a,.tag,h2,i{display:flex;align-items:center;gap:12px}
+header{position:fixed;inset:0 0 auto;height:72px;background:#090f1bf7;border-bottom:1px solid var(--line);padding:0 3vw 0 25px;z-index:5}
+.logo{font:italic 1000 23px Arial,sans-serif;letter-spacing:-1px;color:white;gap:9px;-webkit-text-stroke:.6px}
+b{color:#338aff}
+.search{position:absolute;left:50%;transform:translateX(-50%);background:#101827;border:1px solid #28344a;color:#9baac3;padding:8px 13px;width:min(35vw,430px);border-radius:9px;font-size:14px}
+kbd{margin-left:auto;border:1px solid #344256;border-radius:5px;padding:0 6px;font:12px/20px "Segoe UI"}
+nav{position:fixed;inset:72px auto 0 0;background:#0a101c;width:var(--side);border-right:1px solid var(--line);overflow:auto;padding:28px 16px;z-index:4}
+section+section{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+nav strong{display:block;color:#8a9cb8;font-size:12px;letter-spacing:.12em;margin:0 14px 10px}
+nav .folder,nav a{padding:10px 14px;margin:3px 0;color:#c7d2e5;border-radius:7px;font-weight:550;font-size:14px}
+nav .folder:hover,nav a:hover,dialog a:hover{background:#152034}
+nav a[aria-current]{background:#112951;box-shadow:inset 3px 0 #3185ff;color:#65aaff}
+.wrap{margin-left:var(--side);padding:110px 4vw 70px;display:flex;justify-content:center;gap:3vw}
+main{width:100%;max-width:960px;min-width:0}
+aside{position:sticky;top:110px;align-self:flex-start;border-left:1px solid var(--line);padding-left:20px;min-width:174px;font-size:14px}
+aside a,details a{display:block;color:#a2b1cb;font-size:13px;margin:13px 0}
+aside a:hover,details a:hover{color:var(--blue)}
+.hero{border-radius:18px;overflow:hidden;position:relative;border:1px solid #21437f;background:#071329}
+.hero svg{position:absolute;width:100%;height:100%}
+.caption{position:relative;padding:clamp(34px,3.6vw,60px) 5%;font-size:clamp(15px,1.27vw,20px);letter-spacing:.04em}
+.tag{color:#63b5ff;letter-spacing:.22em;font:700 11px Arial;letter-spacing:.22em}
+.tag:before{content:"";width:30px;height:2px;background:#318aff}
+.hero h1{font:italic 1000 clamp(48px,5.3vw,85px)/1 Arial;color:white;margin:17px 0 12px;letter-spacing:-.055em;-webkit-text-stroke:.035em}
+h2{margin:34px 0 17px;font-size:20px}
+h2:before{content:"";height:20px;width:4px;border-radius:5px;background:#3287ff}
+.header-anchor,.mobile,details{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.update{background:linear-gradient(115deg,#111c30,#0e1625);border:1px solid #22314b;border-radius:12px;padding:21px;color:#f3f7ff;gap:16px;transition:.18s}
+.card:hover,.update:hover,.search:hover{border-color:#388aff;background:#122443}
+i{width:46px;height:46px;background:#122e5b;color:#56a3ff;border-radius:11px;justify-content:center;flex-shrink:0}
+.grid strong{font-size:17px}
+small{display:block;color:#9aabc4;font-size:13px;margin-top:2px}
+.primary>svg,.update svg{margin-left:auto;color:#7291ba;flex-shrink:0}
+.update{font-size:14px}
+time{color:#67acff}
+p{color:#c4d1e4;line-height:2}
+dialog{margin:13vh auto;width:min(92%,570px);max-height:70vh;background:#0d1626;color:white;border:1px solid #39547b;border-radius:14px;padding:12px}
+dialog::backdrop,.shade{background:#020613bb}
+.query{padding:12px;border-bottom:1px solid #253b59}
+input{width:100%;outline:none;cursor:text}
+dialog a{color:white;justify-content:space-between;padding:10px;border-radius:7px}
+@media(max-width:1250px){
+aside{display:none}details{display:block;color:#a9bcd8;cursor:pointer;font-size:14px;margin-top:18px}
+.wrap{padding:100px 3vw 55px}
+:root{--side:220px}
+.card{padding:16px;gap:12px}
+}
+@media(max-width:960px){
+nav{display:none}nav.open,.mobile{display:flex}nav.open{display:block;width:260px}
+.wrap{margin:0}.shade{position:fixed;inset:0;z-index:3}
+.search{position:static;margin-left:auto;transform:none;width:auto}
+}
+@media(max-width:720px){
+header{height:62px;padding:0 16px;gap:14px}nav{top:62px}
+.logo{font-size:19px;gap:5px}.logo svg{width:28px}
+.search span,kbd{display:none}
+.search{background:none;border:none;padding:8px;color:white}
+.wrap{padding:82px 16px 40px}
+.grid{grid-template-columns:1fr;gap:10px}.card{padding:14px}
+.grid strong{font-size:16px}small{font-size:12px}
+.hero svg{opacity:.82}.caption{background:linear-gradient(90deg,#040c22ed,transparent);font-size:14px;padding:38px 20px}
+.hero h1{font-size:clamp(37px,11vw,54px)}
+h2{font-size:18px;margin:24px 0 14px}
+.update{display:block;padding:15px}time{display:block}.update svg{display:none}
+}
+
+aside{flex:0 0 216px;max-height:calc(100dvh - 135px);overflow:auto;padding-right:8px}
+nav a svg,h2:before{flex-shrink:0}
+main{overflow-wrap:anywhere;line-break:strict}
+main ul{padding-left:1.4em;color:#c4d1e4;line-height:1.95}
+main li+li{margin-top:.55em}
+main li::marker{color:var(--blue)}
+main :is(p,li) strong{color:#f4f8ff}
+.custom-block{background:#101e36;border-left:4px solid var(--blue);border-radius:8px;padding:14px 20px;margin:20px 0}
+.custom-block p{margin:6px 0}
+.custom-block .custom-block-title{font-weight:700;color:#68afff}
+@media(max-width:720px){main>h1{font-size:24px}h2{line-height:1.5}.custom-block{padding:10px 14px}}
+
+nav .folder{width:100%;text-align:left}
+.folder svg:last-child{margin-left:auto}
+.folder[aria-expanded=false] svg:last-child{transform:rotate(-90deg)}
+.children{border-left:1px solid #2a4265;margin:0 0 7px 23px;padding-left:9px}
+.children a{padding:7px 8px;font-size:13px;line-height:1.55}
+.card{position:relative}
+.card-body{flex:1;min-width:0}
+.primary{display:block;color:inherit;padding-right:16px}
+.primary:after{content:"";position:absolute;inset:0}
+.primary>svg{position:absolute;right:12px;top:calc(50% - 8px)}
+.subpages{position:relative;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;font-size:14px}
+.subpages a{display:inline-block;padding:4px 0;line-height:1.6}
+.subpages a:hover{text-decoration:underline;color:#bee0ff}
+@media(max-width:1250px){nav .folder,nav a{padding-inline:8px}.children{margin-left:17px;padding-left:5px}}

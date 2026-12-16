@@ -1,0 +1,13 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+.env*
+*.log
+.test/
+*.local
+*.pem
+*.key
+*.pfx
+*.bak
+*.zip
+.npmrc
